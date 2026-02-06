@@ -41,6 +41,7 @@ module SalesTax
 
         {
           name: item[:name],
+          quantity: quantity,
           price: item_total.round(2).to_f
         }
       end

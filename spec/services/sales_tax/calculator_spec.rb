@@ -140,6 +140,7 @@ RSpec.describe SalesTax::Calculator do
 
         receipt_item = result[:items].first
         expect(receipt_item[:name]).to eq('music CD')
+        expect(receipt_item[:quantity]).to eq(1)
         expect(receipt_item[:price]).to eq(16.49)
       end
 
@@ -151,7 +152,10 @@ RSpec.describe SalesTax::Calculator do
         result = SalesTax::Calculator.calculate(items)
 
         expect(result[:items].length).to eq(2)
-        expect(result[:items].map { |i| i[:name] }).to eq([ 'book', 'music CD' ])
+        expect(result[:items][0][:name]).to eq('book')
+        expect(result[:items][0][:quantity]).to eq(1)
+        expect(result[:items][1][:name]).to eq('music CD')
+        expect(result[:items][1][:quantity]).to eq(1)
       end
     end
 
